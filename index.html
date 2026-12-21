@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142B4A">
+<title>Sadew | Learning Portfolio</title>
+<style>
+:root {
+  --background:#142B4A; --card:#1D3B60; --blue:#2563EB;
+  --light-blue:#A5C8FF; --white:#F8FAFC; --muted:#C5D5E9;
+  --border:#345477;
+}
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body { background:var(--background); color:var(--white); font-family:Arial,Helvetica,sans-serif; line-height:1.7; }
+header { background:#10233D; padding:16px 6%; position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border); }
+nav { max-width:1100px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.logo { font-size:25px; font-weight:bold; color:var(--light-blue); }
+nav ul { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
+nav a { color:var(--white); text-decoration:none; font-size:14px; }
+nav a:hover { color:var(--light-blue); }
+.container { max-width:1100px; margin:auto; padding:70px 6%; }
+.section-title { font-size:30px; margin-bottom:25px; color:var(--light-blue); }
+.highlight { color:var(--light-blue); }
+p { color:var(--muted); }
+.hero { min-height:480px; display:flex; align-items:center; background:radial-gradient(circle at 85% 30%,#2563EB44,transparent 35%); }
+.hero-content { max-width:750px; }
+.hero-label { display:inline-block; background:#2563EB33; color:var(--light-blue); padding:7px 15px; border-radius:20px; margin-bottom:20px; font-size:13px; }
+.hero h1 { font-size:clamp(36px,7vw,58px); line-height:1.15; margin-bottom:20px; }
+.hero p { font-size:17px; margin-bottom:25px; }
+.btn { display:inline-block; background:var(--blue); color:white; padding:11px 20px; border-radius:8px; text-decoration:none; border:none; cursor:pointer; font-size:14px; font-weight:bold; transition:.2s; }
+.btn:hover { background:#1D4ED8; transform:translateY(-2px); }
+.btn-outline { background:transparent; border:1px solid var(--light-blue); color:var(--light-blue); margin-left:8px; }
+.about-card { background:var(--card); padding:28px; border-radius:14px; border:1px solid var(--border); }
+.about-card h3 { color:var(--light-blue); margin-bottom:12px; }
+.projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+.project-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:.25s; }
+.project-card:hover { transform:translateY(-5px); border-color:var(--light-blue); }
+.project-image { min-height:130px; background:#10233D; display:flex; justify-content:center; align-items:center; font-size:55px; }
+.project-content { padding:22px; }
+.project-content h3 { color:var(--light-blue); margin-bottom:10px; }
+.project-content p { font-size:14px; margin-bottom:18px; }
+.project-tag { display:inline-block; background:#2563EB33; color:var(--light-blue); font-size:11px; padding:4px 9px; border-radius:20px; margin-bottom:12px; }
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.skill { background:var(--card); padding:20px; border-radius:10px; text-align:center; border:1px solid var(--border); }
+.skill span { display:block; font-size:30px; margin-bottom:8px; }
+.skill h3 { font-size:15px; color:var(--light-blue); }
+.modal { display:none; position:fixed; inset:0; z-index:200; background:#000000CC; justify-content:center; align-items:center; padding:20px; }
+.modal.show { display:flex; }
+.modal-content { background:var(--card); border:1px solid var(--light-blue); border-radius:14px; padding:28px; max-width:500px; width:100%; max-height:85vh; overflow-y:auto; }
+.modal-content h2 { color:var(--light-blue); margin-bottom:15px; }
+.modal-content h3 { margin-top:18px; margin-bottom:5px; }
+.close-btn { float:right; background:transparent; border:none; color:white; font-size:25px; cursor:pointer; }
+footer { background:#10233D; text-align:center; padding:28px 15px; border-top:1px solid var(--border); }
+footer p { font-size:13px; }
+@media(max-width:650px) {
+  nav { flex-direction:column; }
+  nav ul { justify-content:center; gap:10px 14px; }
+  nav a { font-size:12px; }
+  .container { padding:50px 5%; }
+  .projects-grid { grid-template-columns:1fr; }
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+  .hero { min-height:400px; }
+  .btn { margin-bottom:8px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main navigation">
+    <div class="logo">SADEW.</div>
+    <ul>
+      <li><a href="#home">Home / මුල් පිටුව</a></li>
+      <li><a href="#about">About / මා ගැන</a></li>
+      <li><a href="#projects">Projects / ව්‍යාපෘති</a></li>
+      <li><a href="#skills">Skills / කුසලතා</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero container" id="home">
+  <div class="hero-content">
+    <span class="hero-label">WELCOME TO MY LEARNING PORTFOLIO</span>
+    <h1>Hello, I'm <span class="highlight">Sadew!</span></h1>
+    <p>Learning. Creating. Discovering.<br>ඉගෙන ගනිමු. නිර්මාණය කරමු. සොයා බලමු.</p>
+    <p>Welcome to my world of Arduino, electronics and programming!</p>
+    <a href="#projects" class="btn">Explore Projects →</a>
+    <a href="#about" class="btn btn-outline">About Me</a>
+  </div>
+</section>
+
+<section class="container" id="about">
+  <h2 class="section-title">About Me / මා ගැන</h2>
+  <div class="about-card">
+    <h3>Hello! I'm Sadew 👋</h3>
+    <p>I am a student who enjoys exploring technology, electronics and programming.</p>
+    <br>
+    <p>මම තාක්ෂණය, ඉලෙක්ට්‍රොනික විද්‍යාව සහ ක්‍රමලේඛනය ඉගෙනීමට කැමති ශිෂ්‍යයෙක්.</p>
+    <br>
+    <h3>My Interests / මගේ කැමැත්තන්</h3>
+    <p>• Arduino and electronics<br>• Programming and coding<br>• Science and technology<br>• Building DIY projects</p>
+    <br>
+    <h3>My Learning Goal / මගේ ඉගෙනුම් අරමුණ</h3>
+    <p>[ADD YOUR PERSONAL LEARNING GOAL HERE]</p>
+  </div>
+</section>
+
+<section class="container" id="projects">
+  <h2 class="section-title">My Projects / මගේ ව්‍යාපෘති</h2>
+  <p style="margin-bottom:25px">Here are some of my electronics and programming projects.</p>
+  <div class="projects-grid">
+    <article class="project-card">
+      <div class="project-image" aria-hidden="true">💧</div>
+      <div class="project-content">
+        <span class="project-tag">ARDUINO PROJECT</span>
+        <h3>FC-28 Soil Moisture Tester</h3>
+        <p>A soil moisture testing project using Arduino Uno R3 and an FC-28 sensor.</p>
+        <button class="btn" onclick="viewProject('project1')">View Project →</button>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-image" aria-hidden="true">🤖</div>
+      <div class="project-content">
+        <span class="project-tag">ARDUINO PROJECT</span>
+        <h3>Arduino Obstacle Scanner</h3>
+        <p>An obstacle detection project using an IR sensor and SG90 servo.</p>
+        <button class="btn" onclick="viewProject('project2')">View Project →</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="outsideClick(event)">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeProject()" aria-label="Close project details">×</button>
+    <h2 id="modalTitle"></h2>
+    <h3>What I Made / මා නිර්මාණය කළේ</h3>
+    <p id="modalMade"></p>
+    <h3>What I Learned / මා ඉගෙනගත් දේ</h3>
+    <p id="modalLearned"></p>
+    <br>
+    <button class="btn" onclick="closeProject()">Close / වසන්න</button>
+  </div>
+</div>
+
+<section class="container" id="skills">
+  <h2 class="section-title">My Skills / මගේ කුසලතා</h2>
+  <div class="skills-grid">
+    <div class="skill"><span>🔌</span><h3>Electronics</h3></div>
+    <div class="skill"><span>💻</span><h3>Programming</h3></div>
+    <div class="skill"><span>🤖</span><h3>Arduino</h3></div>
+    <div class="skill"><span>🧠</span><h3>Problem Solving</h3></div>
+    <div class="skill"><span>🔬</span><h3>Research</h3></div>
+    <div class="skill"><span>💡</span><h3>Creative Thinking</h3></div>
+  </div>
+  <p style="margin-top:25px">I am continuously learning and improving my skills. / මම නිරන්තරයෙන් නව කුසලතා ඉගෙන ගනිමි.</p>
+</section>
+</main>
+
+<footer>
+  <h3 class="highlight">Keep Learning, Keep Creating!</h3>
+  <p>ඉගෙන ගන්න. නිර්මාණය කරන්න.</p>
+  <p style="margin-top:12px">© 2026 Sadew's Learning Portfolio</p>
+</footer>
+
+<script>
+const projects = {
+  project1: {
+    title: "FC-28 Soil Moisture Tester",
+    made: "I made a soil moisture testing system using an Arduino Uno R3 and an FC-28 soil moisture sensor. [ADD YOUR PROJECT PHOTO AND FINAL DETAILS HERE].",
+    learned: "I learned how to connect a soil moisture sensor, read analog values and understand soil moisture levels. I also practised Arduino programming."
+  },
+  project2: {
+    title: "Arduino Obstacle Scanner",
+    made: "I planned an obstacle scanner using an Arduino Uno R3, a 3-pin IR sensor and an SG90 servo motor. [ADD YOUR BUILD STATUS AND PROJECT PHOTO HERE].",
+    learned: "I learned about IR sensor connections, digital input and servo motor control. I also practised writing Arduino code."
+  }
+};
+
+function viewProject(projectId) {
+  const project = projects[projectId];
+  if (!project) return;
+  document.getElementById("modalTitle").textContent = project.title;
+  document.getElementById("modalMade").textContent = project.made;
+  document.getElementById("modalLearned").textContent = project.learned;
+  document.getElementById("projectModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProject() {
+  document.getElementById("projectModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function outsideClick(event) {
+  if (event.target.id === "projectModal") closeProject();
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeProject();
+});
+</script>
+</body>
+</html>
