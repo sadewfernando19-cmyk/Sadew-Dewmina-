@@ -62,9 +62,8 @@ What I learned:
 📂 Repository Structure
 
 Sadew-Learning-Portfolio/
-│
-├── index.html
-└── README.md
+index.html
+README.md
 
 The profile photograph is embedded in the HTML file.
 
